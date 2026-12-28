@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08151c">
+<title>Sylhet Together — Meet • Connect • Share</title>
+<style>
+:root{--bg:#08151c;--panel:#10232d;--panel2:#15313a;--line:#284650;--mint:#63e6c2;--text:#effaf6;--muted:#a9c0ba;--danger:#ff9d9d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#16483f 0,transparent 34%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1050px,92%);margin:auto}
+header{height:70px;border-bottom:1px solid #ffffff18;background:#08151ceF;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:850;font-size:1.15rem}.brand span{color:var(--mint)}.tag{font-size:.78rem;color:var(--muted)}
+main{padding:34px 0 55px}.hero{display:grid;grid-template-columns:1fr .9fr;gap:28px;align-items:center;padding:28px 0 38px}
+.eyebrow{color:var(--mint);font-size:.78rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.05;letter-spacing:-2px;margin:12px 0}h1 span{color:var(--mint)}
+.lead{color:var(--muted);max-width:560px;font-size:1.05rem}.btn{border:0;background:var(--mint);color:#06231d;border-radius:12px;padding:12px 18px;font-weight:800}.btn.alt{background:transparent;border:1px solid var(--line);color:var(--text)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-art{border:1px solid #ffffff1c;border-radius:25px;padding:25px;background:linear-gradient(145deg,#1d594e,#102b37);min-height:260px;display:flex;flex-direction:column;justify-content:space-between}.hero-art h2{font-size:1.55rem;margin:8px 0}.hero-art p{color:#c5ded5;margin:0}.bubbles{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.bubble{border:1px solid #ffffff35;background:#ffffff12;padding:8px 12px;border-radius:99px;font-size:.86rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:16px}h2{margin:0;font-size:1.45rem}.muted{color:var(--muted)}
+.entry{display:grid;grid-template-columns:1fr auto;gap:10px}.field{width:100%;border:1px solid var(--line);background:#091a22;color:var(--text);padding:13px 14px;border-radius:11px;outline:none}.field:focus{border-color:var(--mint)}
+.room{display:none}.room.active{display:block}.feed{height:300px;overflow:auto;background:#091a22;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:11px}.msg{max-width:85%;background:#17323b;border:1px solid #294a52;padding:10px 13px;border-radius:13px;align-self:flex-start;overflow-wrap:anywhere}.msg.mine{align-self:flex-end;background:#17483e;border-color:#286b5a}.who{font-size:.76rem;color:var(--mint);font-weight:800}.body{white-space:pre-wrap}.composer{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:10px}.system{font-size:.85rem;color:var(--muted);text-align:center;padding:5px}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.small{font-size:.82rem;padding:8px 12px}.guidelines{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.tip{padding:16px;border:1px solid var(--line);border-radius:15px;background:#0d2029}.tip strong{display:block;margin:5px 0}.tip p{margin:0;color:var(--muted);font-size:.88rem}
+footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:.85rem}.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#d9fff3;color:#06231d;padding:11px 16px;border-radius:10px;display:none;z-index:9;max-width:90%;text-align:center}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:10px}.hero-art{min-height:210px}.guidelines{grid-template-columns:1fr}.entry{grid-template-columns:1fr}.composer{grid-template-columns:1fr auto}h1{letter-spacing:-1px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div><div class="brand">Sylhet <span>Together</span></div><div class="tag">Meet • Connect • Share</div></div><button class="btn alt small" onclick="document.getElementById('community').scrollIntoView({behavior:'smooth'})">Community</button></div></header>
+<main class="wrap">
+<section class="hero">
+<div><div class="eyebrow">A welcoming public community</div><h1>Share more.<br><span>Feel connected.</span></h1>
+<p class="lead">Sylhet Together হলো গল্প, আইডিয়া ও ইতিবাচক আলোচনার একটি পাবলিক কমিউনিটি। কোনো অ্যাকাউন্ট ছাড়াই Guest হিসেবে ডেমোটি ঘুরে দেখতে পারো।</p>
+<div class="actions"><button class="btn" onclick="document.getElementById('community').scrollIntoView({behavior:'smooth'})">Enter community ↓</button><button class="btn alt" onclick="showToast('স্বাগতম Sylhet Together-এ!')">About us</button></div></div>
+<div class="hero-art"><div><div class="eyebrow">Everyone is welcome</div><h2>একসাথে থাকি, ভালো কিছু শেয়ার করি।</h2><p>Respect • Kindness • Positive conversations</p></div><div class="bubbles"><span class="bubble">🌿 Local stories</span><span class="bubble">💬 Open discussion</span><span class="bubble">🤝 Community</span></div></div>
+</section>
+<section class="panel" id="community">
+<div class="panel-head"><div><div class="eyebrow">Guest access</div><h2>কমিউনিটিতে প্রবেশ করুন</h2></div><span class="bubble">No account needed</span></div>
+<div id="entry">
+<p class="muted">একটি display name লিখে পাবলিক ডেমো রুমে প্রবেশ করুন। আসল নাম বা ব্যক্তিগত তথ্য দেবেন না।</p>
+<div class="entry"><input class="field" id="nickname" maxlength="24" placeholder="যেমন: GreenSky" autocomplete="off"><button class="btn" onclick="enterRoom()">Enter as Guest</button></div>
+</div>
+<div class="room" id="room">
+<div class="panel-head"><div><h2>🌍 Public Community Room</h2><div class="muted" id="hello"></div></div><button class="btn alt small" onclick="leaveRoom()">Exit</button></div>
+<div class="system">এটি একটি local demo — অন্য visitor-দের সঙ্গে এখনো live সংযুক্ত নয়।</div>
+<div class="feed" id="feed" aria-live="polite"><div class="system">কমিউনিটি কথোপকথন শুরু করুন। ভদ্র থাকুন, ব্যক্তিগত তথ্য শেয়ার করবেন না।</div></div>
+<div class="composer"><input class="field" id="message" maxlength="400" placeholder="পাবলিক মেসেজ লিখুন…" onkeydown="if(event.key==='Enter')sendMessage()"><button class="btn" onclick="sendMessage()">Send</button></div>
+<div class="tools"><button class="btn alt small" onclick="reportDemo()">Report concern</button><button class="btn alt small" onclick="showToast('এই ডেমোতে Block অপশনটি UI preview। লাইভ মডারেশন backend যুক্ত করতে হবে।')">Block / Safety</button></div>
+</div>
+</section>
+<section>
+<div class="eyebrow">Our community promise</div><h2>নিরাপদ ও সম্মানজনক পরিবেশ</h2>
+<div class="guidelines">
+<div class="tip">🛡️ <strong>Privacy first</strong><p>ফোন নম্বর, ঠিকানা, স্কুল বা পাসওয়ার্ড শেয়ার করবেন না।</p></div>
+<div class="tip">💚 <strong>Be respectful</strong><p>হয়রানি, ঘৃণামূলক কথা, হুমকি বা স্প্যাম নয়।</p></div>
+<div class="tip">🚩 <strong>Speak up</strong><p>সমস্যাজনক আচরণ দেখলে বিশ্বস্ত বড়দের জানান এবং মডারেটরের সাহায্য নিন।</p></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap foot"><strong>Sylhet Together</strong><span>Meet • Connect • Share · © <span id="year"></span></span></div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+let guest='';
+document.getElementById('year').textContent=new Date().getFullYear();
+function showToast(t){const x=document.getElementById('toast');x.textContent=t;x.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>x.style.display='none',3200)}
+function enterRoom(){const n=document.getElementById('nickname').value.trim();if(!n){showToast('একটি display name লিখুন।');return}guest=n;document.getElementById('entry').style.display='none';document.getElementById('room').classList.add('active');document.getElementById('hello').textContent='Guest: '+guest;document.getElementById('message').focus()}
+function leaveRoom(){guest='';document.getElementById('room').classList.remove('active');document.getElementById('entry').style.display='block';document.getElementById('nickname').value=''}
+function sendMessage(){if(!guest)return;const input=document.getElementById('message');const value=input.value.trim();if(!value)return;const feed=document.getElementById('feed');const box=document.createElement('div');box.className='msg mine';const who=document.createElement('div');who.className='who';who.textContent=guest+' · Guest';const body=document.createElement('div');body.className='body';body.textContent=value;box.append(who,body);feed.appendChild(box);feed.scrollTop=feed.scrollHeight;input.value=''}
+function reportDemo(){showToast('ধন্যবাদ। লাইভ সাইটে রিপোর্ট জমা দিতে moderation backend যুক্ত করতে হবে।')}
+</script>
+</body>
+</html>
