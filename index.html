@@ -1,4 +1,4 @@
-e').value.trim();if(!n){showToast('একটি display name লিখ<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
@@ -6,39 +6,71 @@ e').value.trim();if(!n){showToast('একটি display name লিখ<!DOCTYPE 
 <title>Sylhet Together</title>
 <style>
 body{margin:0;font-family:Arial;background:linear-gradient(180deg,#ff4d6d,#1a1a2e);color:white;text-align:center}
-.top{padding:40px 15px}
-.logo{font-size:38px;font-weight:900}
-.tag{font-size:15px;opacity:0.9}
-.card{background:white;color:black;margin:20px;border-radius:20px;padding:25px}
-.startBtn{background:#ff4d6d;color:white;border:none;padding:16px 35px;font-size:20px;border-radius:30px;cursor:pointer}
-.info{display:flex;justify-content:space-around;margin-top:15px;font-size:13px;color:#555}
+.top{padding:30px 15px}
+.logo{font-size:34px;font-weight:900}
+.card{background:white;color:black;margin:15px;border-radius:20px;padding:20px}
+.startBtn{background:#ff4d6d;color:white;border:none;padding:15px 30px;font-size:19px;border-radius:30px;cursor:pointer}
+#chatBox{display:none;background:white;color:black;margin:15px;border-radius:15px;padding:10px;text-align:left;height:320px;overflow-y:auto}
+.msg{padding:8px 12px;border-radius:10px;margin:5px;max-width:85%;font-size:15px}
+.me{background:#dcf8c8;margin-left:auto;text-align:right}
+.other{background:#eee}
+#inputArea{display:none;margin:10px}
+input{width:68%;padding:12px;border-radius:20px;border:1px solid #ccc}
+.sendBtn{padding:12px 16px;background:#ff4d6d;color:white;border:none;border-radius:20px}
 .contact{background:#111;padding:20px}
-a{color:#00d4ff;text-decoration:none;display:block;margin:8px}
+.fbBtn{background:#1877F2;color:white;padding:13px 20px;border-radius:12px;display:inline-block;font-weight:bold;text-decoration:none;font-size:17px}
+.fbBtn img{width:22px;vertical-align:middle;margin-right:8px;background:white;border-radius:50%;padding:2px}
 </style>
 </head>
 <body>
-
 <div class="top">
 <div class="logo">❤️ Sylhet Together</div>
-<p class="tag">Sylhetor manushor loge moja koro, matow, mon halka koro!</p>
+<p>Sylhetor manushor loge moja koro, matow, mon halka koro!</p>
 <div style="background:#00ff88;color:black;display:inline-block;padding:5px 15px;border-radius:20px;font-size:13px">● FUN MODE ON 😂</div>
 </div>
 
 <div class="card">
 <h2>Notun Manushor Loge Matow?</h2>
-<p>Eita khali FUN or lagi banano. Start Chat maro, AI Stranger aiya matbo.</p>
-<button class="startBtn" onclick="alert('Start Chat - AI Stranger aibo! Pura chat code ager tar loge milaiya bosao')">▶ START CHAT</button>
-<div class="info">
-<div>👥 Online<br><b>Fun Mode</b></div>
-<div>💬 Chat<br><b>Free</b></div>
-<div>🔒 Safe<br><b>Just Fun</b></div>
+<p>Eita khali FUN or lagi. Start Chat maro!</p>
+<button class="startBtn" onclick="startChat()">▶ START CHAT</button>
 </div>
+
+<div id="chatBox"></div>
+<div id="inputArea">
+<input id="msgInput" placeholder="Kicchu lekho...">
+<button class="sendBtn" onclick="sendMsg()">Send</button><br><br>
+<button onclick="nextChat()" style="padding:10px 20px;border-radius:20px;border:none">⏭ Next</button>
 </div>
 
 <div class="contact">
 <h3>📞 Contact / Jugajug</h3>
-<a href="https://facebook.com/https://www.facebook.com/profile.php?id=6159488">📘 cebook</a>
-<p style="font-size:12px;color:#aaa">Eita khali moja korar lagi, kharap kicchu koio na.</p>
+<a class="fbBtn" href="https://www.facebook.com/profile.php?id=61594823345338">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6c/Facebook_Logo_2023.png"> Facebook
+</a>
+<p style="font-size:12px;color:#aaa;margin-top:12px">Eita khali moja korar lagi, kharap kicchu koio na.</p>
 </div>
+
+<script>
+function startChat(){
+document.getElementById('chatBox').style.display='block';
+document.getElementById('inputArea').style.display='block';
+document.getElementById('chatBox').innerHTML='';
+addMsg('other','Assalamualaikum! Ami Stranger 🤖<br>Tumi kemon aso?');
+}
+function addMsg(type,text){
+let d=document.createElement('div');d.className='msg '+type;d.innerHTML=text;
+document.getElementById('chatBox').appendChild(d);
+document.getElementById('chatBox').scrollTop=9999;
+}
+function sendMsg(){
+let inp=document.getElementById('msgInput');let t=inp.value.trim();if(!t)return;
+addMsg('me',t);inp.value='';
+setTimeout(()=>{
+let r=['Bala laglo huniya! Ar kow, kita koro ekhon?','Haha moja lagse! 😂 Ar kicchu kow sain.','Tumar mon kharap ni? Amare kow, ami hunmu.','Tumar loge matiya bala lagtase. Tumar priyo gaan kita?'];
+addMsg('other',r[Math.floor(Math.random()*r.length)]);
+},800);
+}
+function nextChat(){document.getElementById('chatBox').innerHTML='';addMsg('other','Notun chat suru! Ami Stranger 🤖 Tumi kemon aso?');}
+</script>
 </body>
 </html>
