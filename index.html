@@ -1,115 +1,73 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RandomMate - Sylhet Together</title>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;scroll-behavior:smooth}
-body{background:#0f0a1e;color:white}
-nav{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;position:sticky;top:0;background:#0f0a1e;z-index:99}
-nav b{font-size:20px} nav b span{color:#ff2e7e}
-nav a{color:white;text-decoration:none;margin:0 7px;font-size:14px}
-.hero{background:linear-gradient(180deg,rgba(0,0,0,0.2),#0f0a1e),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80');background-size:cover;background-position:center;padding:55px 20px 30px;min-height:560px}
-.hero h1{font-size:48px;line-height:1.1} .hero h1 i{color:#ff2e7e;font-style:normal}
-.hero p{margin:15px 0;color:#ddd;font-size:17px}
-.startBtn{background:#ff2e7e;color:white;border:none;padding:14px 28px;border-radius:30px;font-size:18px;font-weight:bold;cursor:pointer}
-.features{display:flex;gap:10px;margin:25px 0;background:rgba(255,255,255,0.08);border-radius:15px;padding:15px;text-align:center}
-.features div{flex:1;font-size:13px}
-.section{padding:30px 20px;background:white;color:#222;margin:15px;border-radius:18px}
-.section h2{color:#ff2e7e;margin-bottom:10px}
-.section p,.section li{font-size:15px;line-height:1.6;margin-bottom:8px}
-#chatBox{display:none;background:white;color:black;margin:15px;border-radius:15px;padding:10px;height:320px;overflow-y:auto}
-.msg{padding:8px 12px;border-radius:10px;margin:5px;max-width:85%;font-size:15px}
-.me{background:#dcf8c8;margin-left:auto;text-align:right} .other{background:#eee}
-#inputArea{display:none;margin:10px;text-align:center}
-input{width:68%;padding:12px;border-radius:20px;border:1px solid #ccc}
-.sendBtn{padding:12px 16px;background:#ff2e7e;color:white;border:none;border-radius:20px}
-</style>
-</head>
-<body>
-<nav><b>💗 Random<span>Mate</span></b><div><a href="#home">Home</a><a href="#about">About</a><a href="#features">Features</a><a href="#faq">FAQ</a></div></nav>
-<div class="hero" id="home">
-<h1>Find Your<br><i>Random</i> Mate</h1>
-<p>Talk. Chat. Make new friends...<br>Maybe find someone special! ❤️</p>
-<button class="startBtn" onclick="startMatch()">Start Matching →</button>
-<p style="font-size:14px;margin-top:12px">⭐ 4.8/5 • ● <span id="online">0</span> Online ekhon</p>
-<p id="status" style="color:#00ff88;font-weight:bold"></p>
-<div class="features"><div>⚡<br>Instant Match</div><div>🛡️<br>Safe & Secure</div><div>👥<br>No Registration<br>Required</div></div>
-</div>
-<div id="chatBox"></div>
-<div id="inputArea"><input id="msgInput" placeholder="Kicchu lekho..."><button class="sendBtn" onclick="sendMsg()">Send</button><br><br><button onclick="nextMatch()" style="padding:10px 20px;border-radius:20px;border:none">⏭ Next Stranger</button></div>
-<div class="section" id="about">
-<h2>💗 About - Website or Information</h2>
-<p><b>RandomMate - Sylhet Together</b> eita Sylhetor manushor lagi banani ekta moja korar website.</p>
-<p>Ekhane tumi nam / login chara, ekdom ochena ekjonor loge mattho parbay. Mon kharap thakle kewr loge matiya mon halka korte parbay, notun bondhu banaite parbay.</p>
-<p>Eita khali <b>FUN</b> or lagi. Kharap kotha, kharap pic, ba kewre birokto kora ekdom mana.</p>
-<p><b>Banaise:</b> Sylhet, Bangladesh thaki</p>
-</div>
-<div class="section" id="features">
-<h2>🚀 Features - Vobissote Kita Aibo</h2>
-<p>✅ <b>Ekhon ase:</b> Random 1-to-1 Chat, Next Button, Online Count</p>
-<p>🔜 <b>Vobissote aibo:</b></p>
-<li>🎥 Video Chat - mukh dekhi matani</li>
-<li>🎙️ Voice Chat - mukhe matani</li>
-<li>👧👦 Gender Filter - chele / meye alada match</li>
-<li>🌍 Sylhet, Dhaka, Chittagong alada Room</li>
-<li>🚫 Report & Block - kharap manushre block</li>
-<li>⭐ Friend Request - bala lagle bondhu banani</li>
-</div>
-<div class="section" id="faq">
-<h2>❓ FAQ - Sobai jeita jikay</h2>
-<p><b>Q: Eita ki free ni?</b><br>A: Oy, ekdom free. Login o lagto nay.</p>
-<p><b>Q: Amar nam dekhbo ni kew?</b><br>A: Na, tumi ochena thakbay. Tumar nam, number kew dekhtho nay.</p>
-<p><b>Q: Kharap manush aille kita kormu?</b><br>A: Loge loge Next maro, arekjon aibo.</p>
-<p><b>Q: Kita diya mattham?</b><br>A: Bangla, Sylheti, English - jeta mon koy.</p>
-<p><b>Q: Mobile o cholbo ni?</b><br>A: Oy, mobile o bala chole.</p>
-</div>
-<div style="text-align:center;padding:25px;background:#111">
-<a href="https://www.facebook.com/profile.php?id=61594823345338" style="background:#1877F2;color:white;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:bold">📘 Facebook</a>
-<p style="font-size:12px;color:#aaa;margin-top:12px">© 2026 RandomMate - Sylhet Together. Khali moja korar lagi.</p>
-</div>
-<script>
-var firebaseConfig = {
-  apiKey: "AIzaSyAiHNLayxu0rFfejz0MDdgt9eFLQ2MnJ6k",
-  authDomain: "sylhet-together.firebaseapp.com",
-  databaseURL: "https://sylhet-together-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "sylhet-together",
-  storageBucket: "sylhet-together.firebasestorage.app",
-  messagingSenderId: "610003437105",
-  appId: "1:610003437105:web:539d14d00a1656ac913710"
-};
-firebase.initializeApp(firebaseConfig);
-var db = firebase.database();
-var myId = 'u'+Math.random().toString(36).substr(2,6);
-var roomId = null;
-var myRef = db.ref('online/'+myId); myRef.set(true); myRef.onDisconnect().remove();
-db.ref('online').on('value', s=>{ document.getElementById('online').innerText = s.numChildren(); });
-function startMatch(){
-  document.getElementById('status').innerText='Stranger kujram... ektu ubaou...';
-  document.getElementById('chatBox').style.display='block';
-  document.getElementById('inputArea').style.display='block';
-  db.ref('waiting').once('value', snap=>{
-    var w=snap.val();
-    if(w){ var o=Object.keys(w)[0];
-      if(o!==myId){ roomId='room_'+o+'_'+myId; db.ref('waiting/'+o).remove(); db.ref('rooms/'+roomId).set({users:[o,myId]}); joinRoom(roomId); } else waitForMatch();
-    } else waitForMatch();
-  });
-}
-function waitForMatch(){
-  db.ref('waiting/'+myId).set(true);
-  db.ref('rooms').on('child_added', snap=>{ var r=snap.val(); if(r&&r.users&&r.users.includes(myId)&&!roomId){ roomId=snap.key; db.ref('waiting/'+myId).remove(); joinRoom(roomId); }});
-}
-function joinRoom(id){
-  document.getElementById('status').innerText='✅ Stranger paiso! Matow!';
-  document.getElementById('chatBox').innerHTML=''; addMsg('other','Stranger connect oigese! Hi kow! 👋');
-  db.ref('chats/'+id).on('child_added', snap=>{ var m=snap.val(); if(m.sender!==myId) addMsg('other',m.text); });
-}
-function addMsg(t,txt){let d=document.createElement('div');d.className='msg '+t;d.innerText=txt;document.getElementById('chatBox').appendChild(d);document.getElementById('chatBox').scrollTop=9999;}
-function sendMsg(){let i=document.getElementById('msgInput');let t=i.value.trim();if(!t||!roomId)return;addMsg('me',t);db.ref('chats/'+roomId).push({sender:myId,text:t,time:Date.now()});i.value='';}
-function nextMatch(){ if(roomId) db.ref('chats/'+roomId).off(); db.ref('waiting/'+myId).remove(); roomId=null; document.getElementById('chatBox').innerHTML=''; startMatch(); }
-</script>
-</body>
-</html>
+‎<html>
+‎<head>
+‎<meta charset="UTF-8">
+‎<meta name="viewport" content="width=device-width, initial-scale=1.0">
+‎<title>Sylhet Together</title>
+‎<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+‎<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+‎<style>
+‎*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;scroll-behavior:smooth}
+‎body{background:#0f0a1e;color:white}
+‎nav{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;position:sticky;top:0;background:#0f0a1e;z-index:99}
+‎nav b{font-size:19px} nav b span{color:#ff2e7e}
+‎nav a{color:white;text-decoration:none;margin:0 7px;font-size:14px}
+‎.hero{background:linear-gradient(180deg,rgba(0,0,0,0.2),#0f0a1e),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80');background-size:cover;background-position:center;padding:55px 20px 30px;min-height:560px}
+‎.hero h1{font-size:48px;line-height:1.1} .hero h1 i{color:#ff2e7e;font-style:normal}
+‎.hero p{margin:15px 0;color:#ddd;font-size:17px}
+‎.startBtn{background:#ff2e7e;color:white;border:none;padding:14px 28px;border-radius:30px;font-size:18px;font-weight:bold;cursor:pointer}
+‎.features{display:flex;gap:10px;margin:25px 0;background:rgba(255,255,255,0.08);border-radius:15px;padding:15px;text-align:center}
+‎.features div{flex:1;font-size:13px}
+‎.section{padding:30px 20px;background:white;color:#222;margin:15px;border-radius:18px}
+‎.section h2{color:#ff2e7e;margin-bottom:10px}
+‎.section p,.section li{font-size:15px;line-height:1.6;margin-bottom:8px}
+‎#chatBox{display:none;background:white;color:black;margin:15px;border-radius:15px;padding:10px;height:320px;overflow-y:auto}
+‎.msg{padding:8px 12px;border-radius:10px;margin:5px;max-width:85%;font-size:15px}
+‎.me{background:#dcf8c8;margin-left:auto;text-align:right} .other{background:#eee}
+‎#inputArea{display:none;margin:10px;text-align:center}
+‎input{width:68%;padding:12px;border-radius:20px;border:1px solid #ccc}
+‎.sendBtn{padding:12px 16px;background:#ff2e7e;color:white;border:none;border-radius:20px}
+‎.fbBtn{background:#1877F2;color:white;padding:13px 24px;border-radius:12px;text-decoration:none;font-weight:bold;display:inline-flex;align-items:center;gap:8px}
+‎.fbIcon{background:white;color:#1877F2;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900}
+‎</style>
+‎</head>
+‎<body>
+‎<nav><b>💗 Sylhet <span>Together</span></b><div><a href="#home">Home</a><a href="#about">About</a><a href="#features">Features</a><a href="#faq">FAQ</a></div></nav>
+‎<div class="hero" id="home">
+‎<h1>Find Your<br><i>Random</i> Mate</h1>
+‎<p>Talk. Chat. Make new friends...<br>Maybe find someone special! ❤️</p>
+‎<button class="startBtn" onclick="startMatch()">Start Matching →</button>
+‎<p style="font-size:14px;margin-top:12px">⭐ 4.8/5 • ● <span id="online">0</span> Online ekhon</p>
+‎<p id="status" style="color:#00ff88;font-weight:bold"></p>
+‎<div class="features"><div>⚡<br>Instant Match</div><div>🛡️<br>Safe & Secure</div><div>👥<br>No Registration<br>Required</div></div>
+‎</div>
+‎<div id="chatBox"></div>
+‎<div id="inputArea"><input id="msgInput" placeholder="Kicchu lekho..."><button class="sendBtn" onclick="sendMsg()">Send</button><br><br><button onclick="nextMatch()" style="padding:10px 20px;border-radius:20px;border:none">⏭ Next Stranger</button></div>
+‎<div class="section" id="about">
+‎<h2>💗 About - Website or Information</h2>
+‎<p><b>Sylhet Together</b> eita Sylhetor manushor lagi banani ekta moja korar website.</p>
+‎<p>Ekhane tumi nam / login chara, ekdom ochena ekjonor loge mattho parbay. Mon kharap thakle kewr loge matiya mon halka korte parbay, notun bondhu banaite parbay.</p>
+‎<p>Eita khali <b>FUN</b> or lagi. Kharap kotha, kharap pic, ba kewre birokto kora ekdom mana.</p>
+‎<p><b>Banaise:</b> Sylhet, Bangladesh thaki</p>
+‎</div>
+‎<div class="section" id="features">
+‎<h2>🚀 Features - Vobissote Kita Aibo</h2>
+‎<p>✅ <b>Ekhon ase:</b> Random 1-to-1 Chat, Next Button, Online Count</p>
+‎<p>🔜 <b>Vobissote aibo:</b></p>
+‎<li>🎥 Video Chat - mukh dekhi matani</li>
+‎<li>🎙️ Voice Chat - mukhe matani</li>
+‎<li>👧👦 Gender Filter - chele / meye alada match</li>
+‎<li>🌍 Sylhet, Dhaka, Chittagong alada Room</li>
+‎<li>🚫 Report & Block - kharap manushre block</li>
+‎<li>⭐ Friend Request - bala lagle bondhu banani</li>
+‎</div>
+‎<div class="section" id="faq">
+‎<h2>❓ FAQ - Sobai jeita jikay</h2>
+‎<p><b>Q: Eita ki free ni?</b><br>A: Oy, ekdom free. Login o lagto nay.</p>
+‎<p><b>Q: Amar nam dekhbo ni kew?</b><br>A: Na, tumi ochena thakbay. Tumar nam, number kew dekhtho nay.</p>
+‎<p><b>Q: Kharap manush aille kita kormu?</b><br>A: Loge loge Next maro, arekjon aibo.</p>
+‎<p><b>Q: Kita diya mattham?</b><br>A: Bangla, Sylheti, English - jeta mon koy.</p>
+‎<p><b>Q: Mobile o cholbo ni?</b><br>A: Oy, mobile o bala chole.</p>
+‎</div>
+‎<div style="text-align:center;padding:25px;background:#111">
+‎
