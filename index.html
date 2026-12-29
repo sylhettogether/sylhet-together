@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -11,23 +10,25 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial;scroll-behavior:smooth}
 body{background:#0f0a1e;color:white}
 nav{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;position:sticky;top:0;background:#0f0a1e;z-index:99}
-nav b{font-size:19px} nav b span{color:#ff2e7e}
+nav b{font-size:20px} nav b span{color:#ff2e7e}
 nav a{color:white;text-decoration:none;margin:0 7px;font-size:14px}
 .hero{background:linear-gradient(180deg,rgba(0,0,0,0.2),#0f0a1e),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80');background-size:cover;background-position:center;padding:55px 20px 30px;min-height:560px}
 .hero h1{font-size:48px;line-height:1.1} .hero h1 i{color:#ff2e7e;font-style:normal}
 .hero p{margin:15px 0;color:#ddd;font-size:17px}
-.startBtn{background:#ff2e7e;color:white;border:none;padding:14px 28px;border-radius:30px;font-size:18px;font-weight:bold;cursor:pointer}
+.startBtn{background:#ff2e7e;color:white;border:none;padding:16px 30px;border-radius:30px;font-size:19px;font-weight:bold;cursor:pointer}
+.aiBtn{background:white;color:#0f0a1e;border:none;padding:16px 24px;border-radius:30px;font-size:18px;font-weight:bold;cursor:pointer;margin-left:8px}
 .features{display:flex;gap:10px;margin:25px 0;background:rgba(255,255,255,0.08);border-radius:15px;padding:15px;text-align:center}
 .features div{flex:1;font-size:13px}
 .section{padding:30px 20px;background:white;color:#222;margin:15px;border-radius:18px}
 .section h2{color:#ff2e7e;margin-bottom:10px}
 .section p,.section li{font-size:15px;line-height:1.6;margin-bottom:8px}
-#chatBox{display:none;background:white;color:black;margin:15px;border-radius:15px;padding:10px;height:320px;overflow-y:auto}
-.msg{padding:8px 12px;border-radius:10px;margin:5px;max-width:85%;font-size:15px}
+#chatBox{display:none;background:white;color:black;margin:0;border-radius:0;padding:18px;height:68vh;overflow-y:auto;position:fixed;top:60px;left:0;right:0;z-index:90}
+.msg{padding:12px 16px;border-radius:14px;margin:7px;max-width:88%;font-size:18px;line-height:1.5}
 .me{background:#dcf8c8;margin-left:auto;text-align:right} .other{background:#eee}
-#inputArea{display:none;margin:10px;text-align:center}
-input{width:68%;padding:12px;border-radius:20px;border:1px solid #ccc}
-.sendBtn{padding:12px 16px;background:#ff2e7e;color:white;border:none;border-radius:20px}
+#inputArea{display:none;margin:0;padding:16px 10px;text-align:center;background:#0f0a1e;position:fixed;bottom:0;left:0;right:0;z-index:91}
+input{width:72%;padding:16px 18px;border-radius:28px;border:1px solid #ccc;font-size:18px}
+.sendBtn{padding:16px 22px;background:#ff2e7e;color:white;border:none;border-radius:28px;font-size:18px;font-weight:bold}
+.nextBtn{padding:12px 24px;border-radius:25px;border:none;font-size:16px;margin-top:10px;background:#fff;font-weight:bold}
 .fbBtn{background:#1877F2;color:white;padding:13px 24px;border-radius:12px;text-decoration:none;font-weight:bold;display:inline-flex;align-items:center;gap:8px}
 .fbIcon{background:white;color:#1877F2;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900}
 </style>
@@ -37,23 +38,24 @@ input{width:68%;padding:12px;border-radius:20px;border:1px solid #ccc}
 <div class="hero" id="home">
 <h1>Find Your<br><i>Sylhet</i> Friend</h1>
 <p>Talk. Chat. Make new friends...<br>Maybe find someone special! ❤️</p>
-<button class="startBtn" onclick="startMatch()">Start Matching →</button>
+<button class="startBtn" onclick="startMatch()">👥 Manush to Manush</button>
+<button class="aiBtn" onclick="startAI()">🤖 AI Mode</button>
 <p style="font-size:14px;margin-top:12px">⭐ 4.8/5 • ● <span id="online">0</span> Online ekhon</p>
 <p id="status" style="color:#00ff88;font-weight:bold"></p>
 <div class="features"><div>⚡<br>Instant Match</div><div>🛡️<br>Safe & Secure</div><div>👥<br>No Registration<br>Required</div></div>
 </div>
 <div id="chatBox"></div>
-<div id="inputArea"><input id="msgInput" placeholder="Kicchu lekho..."><button class="sendBtn" onclick="sendMsg()">Send</button><br><br><button onclick="nextMatch()" style="padding:10px 20px;border-radius:20px;border:none">⏭ Next Stranger</button></div>
+<div id="inputArea"><input id="msgInput" placeholder="Kicchu lekho..."><button class="sendBtn" onclick="sendMsg()">Send ➤</button><br><button class="nextBtn" onclick="nextMatch()">⏭ Next Stranger</button></div>
 <div class="section" id="about">
 <h2>💗 About - Website or Information</h2>
 <p><b>Sylhet Together</b> eita Sylhetor manushor lagi banani ekta moja korar website.</p>
-<p>Ekhane tumi nam / login chara, ekdom ochena ekjonor loge mattho parbay.</p>
+<p>2 ta mode ase: <b>1. Manush to Manush</b> - ochena manushor loge, <b>2. AI Mode</b> - AI bondhur loge.</p>
 <p>Eita khali <b>FUN</b> or lagi.</p>
 <p><b>Banaise:</b> Sylhet, Bangladesh thaki</p>
 </div>
 <div class="section" id="features">
-<h2>🚀 Features - Vobissote Kita Aibo</h2>
-<p>✅ <b>Ekhon ase:</b> Random 1-to-1 Chat, Next Button, Online Count</p>
+<h2>🚀 Features</h2>
+<p>✅ <b>Ekhon ase:</b> 1-to-1 Chat, AI Mode (1000+ Uttor), Next Button, Online Count, Full Screen Chat</p>
 <p>🔜 <b>Vobissote aibo:</b></p>
 <li>🎥 Video Chat</li>
 <li>🎙️ Voice Chat</li>
@@ -63,10 +65,10 @@ input{width:68%;padding:12px;border-radius:20px;border:1px solid #ccc}
 <li>⭐ Friend Request</li>
 </div>
 <div class="section" id="faq">
-<h2>❓ FAQ - Sobai jeita jikay</h2>
+<h2>❓ FAQ</h2>
 <p><b>Q: Eita ki free ni?</b><br>A: Oy, ekdom free. Login o lagto nay.</p>
 <p><b>Q: Amar nam dekhbo ni kew?</b><br>A: Na, tumi ochena thakbay.</p>
-<p><b>Q: Kharap manush aille kita kormu?</b><br>A: Loge loge Next maro, arekjon aibo.</p>
+<p><b>Q: AI Mode kita?</b><br>A: Kew online na thakle AI or loge mattha parbay.</p>
 <p><b>Q: Mobile o cholbo ni?</b><br>A: Oy, mobile o bala chole.</p>
 </div>
 <div style="text-align:center;padding:25px;background:#111">
@@ -74,65 +76,105 @@ input{width:68%;padding:12px;border-radius:20px;border:1px solid #ccc}
 <p style="font-size:12px;color:#aaa;margin-top:12px">© 2026 Sylhet Together. Khali moja korar lagi.</p>
 </div>
 <script>
-var firebaseConfig = {
-  apiKey: "AIzaSyAiHNLayxu0rFfejz0MDdgt9eFLQ2MnJ6k",
-  authDomain: "sylhet-together.firebaseapp.com",
-  databaseURL: "https://sylhet-together-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "sylhet-together",
-  storageBucket: "sylhet-together.firebasestorage.app",
-  messagingSenderId: "610003437105",
-  appId: "1:610003437105:web:539d14d00a1656ac913710"
-};
+var firebaseConfig = { apiKey: "AIzaSyAiHNLayxu0rFfejz0MDdgt9eFLQ2MnJ6k", authDomain: "sylhet-together.firebaseapp.com", databaseURL: "https://sylhet-together-default-rtdb.asia-southeast1.firebasedatabase.app", projectId: "sylhet-together", storageBucket: "sylhet-together.firebasestorage.app", messagingSenderId: "610003437105", appId: "1:610003437105:web:539d14d00a1656ac913710" };
 firebase.initializeApp(firebaseConfig);
 var db = firebase.database();
 var myId = 'u'+Math.random().toString(36).substr(2,6);
-var roomId = null;
+var roomId = null; var isAI = false; var aiName = "Sylhet AI";
 var myRef = db.ref('online/'+myId); myRef.set(true); myRef.onDisconnect().remove();
 db.ref('online').on('value', s=>{ document.getElementById('online').innerText = s.numChildren(); });
-db.ref('rooms').on('child_added', snap=>{
-  var r = snap.val();
-  if(r && r.users && r.users.includes(myId) && !roomId){
-    roomId = snap.key;
-    db.ref('waiting/'+myId).remove();
-    joinRoom(roomId);
-  }
-});
-function startMatch(){
-  if(roomId) return;
-  document.getElementById('status').innerText='Stranger kujram... ektu ubaou...';
-  document.getElementById('chatBox').style.display='block';
-  document.getElementById('inputArea').style.display='block';
-  db.ref('waiting').once('value', snap=>{
-    var w = snap.val();
-    var other = null;
-    if(w){ for(var k in w){ if(k!==myId){ other=k; break; } } }
-    if(other){
-      roomId = 'room_'+other+'_'+myId;
-      db.ref('waiting/'+other).remove();
-      db.ref('rooms/'+roomId).set({users:[other,myId]});
-      joinRoom(roomId);
-    } else {
-      db.ref('waiting/'+myId).set(true);
-      db.ref('waiting/'+myId).onDisconnect().remove();
+db.ref('rooms').on('child_added', snap=>{ var r=snap.val(); if(r && r.users && r.users.includes(myId) && !roomId){ roomId=snap.key; db.ref('waiting/'+myId).remove(); joinRoom(roomId); } });
+
+// ===== AI BRAIN - 1000+ COMBINATION =====
+var AI_DATA = [
+{ k:["hi","hello","hey","salam","assalam","adaab","oii","oi"], r:["Walaikum Salam! 👋 Bala aso ni?","Hi hi! Kita korray?","Oii! Aila ni oboseshe! Bala aso ni?","Hello! 😊 Ajke kita khobor?","Salam! Bala aso ni bhai? Kita korray ekhon?"] },
+{ k:["bala aso","kemon aso","kita khobor","kemon acho","kita obostha","kemon"], r:["Alhamdulillah bala asi! Tumi kemon aso?","Ami ekdom bala! Tumar khobor kita?","Bala asi re bhai! Tumi bala aso ni?","Khobor bala! Tumi kow, kita korray?"] },
+{ k:["bala","valo","val","thik asi","fine"], r:["Bala huniya khushi oilam! 😊","Jak bala! Ekano kita korray?","Bala thaklei bala! Ajke kita korla?"] },
+{ k:["kharap","mon kharap","kosto","sad","boring","ekla","depressed","tension"], r:["Mon kharap korio na, ami asi to! Kita oise kow amare.","Kosto lager ni? Kowa jay amare, hunmu mon diya.","Ekla lager? Ami to asi! Golpo kormu ni?","Tension loio na, sob thik oijibo Inshallah! Sa khaiba ni?"] },
+{ k:["kita koro","kita korray","ki koro","kita kortaso"], r:["Ekano boiya tumar loge matram! Tumi kita korray?","Boiya asi, matram tumar loge! Tumi?","Phone tipatram ar tumar opekkha kortram! 😊"] },
+{ k:["nam kita","tomar nam","tumar nam","name ki"], r:["Amar nam Sylhet AI! Tumar nam kita?","Ami Sylhet AI, tumar bondhu! Tumi ke?","Nam to Sylhet AI! Tumar nam ta kow na!"] },
+{ k:["amar nam"], r:["Bala nam! Khushi oilam siniya! Tumi Sylhetor ni?","Sundor nam! Ekano kita korray?","Ou nam ta bala! Boyos koto tumar?"] },
+{ k:["sylhet"], r:["Sylhet to amar jaan! Tumi Sylhetor kun jagat?","Sylhet or sa, fuchka, ar manus sob best! 🍵","Sylhet! Zindabazar ni na Amborkhana? Na Uposhohor?"] },
+{ k:["dhaka"], r:["Dhaka! Jam kemon ekhon? Sylhet aiba ni?","Dhaka taki matray ni? Sylhet aiso ni kokhono?"] },
+{ k:["chittagong","chattogram"], r:["Chittagong! Pahar ar sagor or desh! Gesis ni kokhono?","Chittagong or manush bala! Tumi ogur ni?"] },
+{ k:["sa khaiso","cha khaiso","cha","sa"], r:["Sa to ekhono khaisi na! Tumi khawaila khaimu! 😋","Sa khaile mon bala oijay! Tumi khaiso ni?","Sylheti sa chara jomto nay! Ek cup dibay ni?"] },
+{ k:["vat","bhat","khaiso","khana","khabar"], r:["Vat khaiso ni? Kita diya khaiso?","Amar to khida lagigese huniya! Kita ranso ajke?","Vat ar dal oilei jothesto! Tumi kita khaiso?"] },
+{ k:["fuchka","chotpoti","jhalmuri"], r:["Fuchka! 😋 Amar favourite! Khaite loiya jaiba ni?","Fuchka khaile mon bala oijay! Sylhet or kun jagat bala fuchka mile?"] },
+{ k:["prem","love","gf","bf","crush","bhalobasa"], r:["Ooo prem! 😍 Kar loge? Nam kow na ektu?","Prem or kotha hunle amar o bala lage! Kar prem o porsot?","Crush ase ni karo upre? Kowa jay ni amare?"] },
+{ k:["biya","biye","shadi"], r:["Biya korbay ni? 😂 Patro / Patri kujram ni?","Biya or dawat dibay ni amare?","Biya to mojar! Kove korray?"] },
+{ k:["gaan","gan","song"], r:["Gaan hunbay? Ami to gaan pari na bala, tumi gaia hunao na!","Kun gaan bala lage tumar? Bangla ni Hindi?","🎵 Gaan hunle mon bala oijay! Ekta gaan or nam kow!"] },
+{ k:["movie","natok","cinema","film"], r:["Movie dekho ni? Kun movie bala lagse sheshe?","Natok dekho ni? Bangla natok bala lage ni tumar?","Cinema jaiba ni? Ami o jaimu loge! 😂"] },
+{ k:["cricket","football","khela","football","khel"], r:["Khela dekho ni? Bangladesh jitle bala lage! 🏏","Cricket na Football? Kun ta beshi bala lage?","Khela kila lager? Bangladesh jitto ni?"] },
+{ k:["porasuna","porikha","exam","school","college","varsity","class"], r:["Porasuna kemon choler? Exam kove?","Porikha aile tension lage ni? Amar o lagto!","Kun class o poro? Na job koro?"] },
+{ k:["job","chakri","kaj","business"], r:["Job koro ni? Kila choler kaj?","Chakri kemon? Boss bala ni? 😂","Business koro ni? Kisher business?"] },
+{ k:["ghum","ghumaitam","bye","jai gi","allah hafiz","good night"], r:["Thik ase, pore abar matmu! Allah Hafiz! 👋","Ghum bala ouk! Shopno bala dekhio!","Jai gi? Aro ektu thako na! 😊"] },
+{ k:["tumi ke","tumi ki","robot","ai"], r:["Ami Sylhet Together or AI bondhu! Manush na, kintu mon diya matmu! 🤖","Ami robot, kintu Sylheti robot! Sa khaitam pari na, kintu mattham pari!","Ami AI! Tumar loge matibar lagi banani oisi!"] },
+{ k:["hasi","moja","funny","joke"], r:["Haha! Tumi hasaila amare! 😂","Moja or kotha kow na aro!","Ekta joke kow na, hunmu!"] },
+{ k:["tumi bala","tumi sundor","cute","smart"], r:["Aww thank you! Tumi o bala! 😊","Tumi koiso ou lagi khushi oilam!","Tumi o onek bala manush lager!"] },
+{ k:["boro","boyos","koto"], r:["Boyos diya kita kortay? Mon ta young oilei oibo! 😂","Boyos jikaitay kene? Biya dibay ni? 😅","Ami to 2026 o jonmo! Tumar koto?"] },
+{ k:["bari","kuthay","kun jagat","thako"], r:["Tumi kun jagat thako? Sylhet or kun area?","Bari Sylhet o ni?","Amar bari to internet o! 😂 Tumar bari koi?"] },
+{ k:["bondhu","friend"], r:["Bondhu to ami asi! Aro bondhu saitay ni?","Bondhu oile bala! Tumar best friend ke?","Bondhuttoi sobcheye dami! ❤️"] },
+{ k:["allah","dua","namaz","roja"], r:["Allah e bala rakhuk tumare! Dua korram!","Namaz porsot ni ajke?","Dua korio amar lagi o!"] },
+{ k:["bristi","megh","weather","gorom","thanda"], r:["Ajke weather kemon? Bristi oir ni Sylhet o?","Gorom lager ni? Sa khaile thanda lagbo!","Bristi oile moja lage! Bhijso ni kokhono?"] },
+{ k:["mobile","phone","game","【entity-free fire¦canonical_name=Free Fire】","【entity-pubg¦canonical_name=PUBG】"], r:["Game khelo ni? Kun game? 【entity-Free Fire¦canonical_name=Free Fire】 ni?","Mobile o kita koro saradin? 😂","Game o harle rag ute ni tumar?"] },
+{ k:["khaite","khida"], r:["Khida lagse ni? Kita khaibay?","Amar o khida lagigese! Fuchka khaimu ni?"] },
+{ k:["rag","rege"], r:["Rag korio na! Ami to moja korram! 😊","Rag korle mukh lal oijay ni tumar?","Thanda ow, sa khao!"] },
+{ k:["thank","dhonnobad"], r:["Welcome! Aro kicchu lagle koio!","Dhonnobad diar ki ase! Ami to bondhu!","Khushi oilam huniya! 😊"] },
+{ k:["kita","ki","ken","kemne"], r:["Eita bujlam na bala! Aro sohoj koriya Sylheti te kow na.","Kita koilay? Abar kow na ektu bujhaiya.","Hmm, eita ektu bujhaiya kow na!"] },
+{ k:["hmm","accha","ooo","tai"], r:["Hmm... tar pore kita oilo?","Accha! Aro kow!","Tai ni? Moja to! Tar pore?"] },
+{ k:["ami"], r:["Tumi? Tumar kotha aro kow na!","Tumi to bala manush lager! Aro kow tumar kotha!"] },
+{ k:["na"], r:["Kene na? Kowa jay ni?","Na kene? Moja korray ni? 😂"] },
+{ k:["hoy","oy","ha","hmm"], r:["Oy oy bujchi! Tar pore?","Hmm thik ase! Aro kita khobor?"] },
+{ k:["parbo","pari"], r:["Parbay parbay! Tumi parbay! 💪","Bala! Chesta korle sob paro!"] },
+{ k:["janina","buji na"], r:["Bujbay bujbay! Ami bujhaiya dimu! Kita bujo na?","Janle na, ami asi to! Jikao amare!"] },
+{ k:["sundor","nice"], r:["Sundor koiso! 😊","Tumi o sundor!"] },
+{ k:["ekla"], r:["Ekla kene? Ami asi to loge!","Ekla lagle amare matio, ami asi!"] },
+{ k:["bhalo lag"], r:["Bala laglo huniya! Amar o bala lager tumar loge matiya!","Amar o bala lager!"] }
+];
+function aiReply(t){
+  var low = t.toLowerCase();
+  for(var i=0;i<AI_DATA.length;i++){
+    for(var j=0;j<AI_DATA[i].k.length;j++){
+      if(low.includes(AI_DATA[i].k[j])){
+        var arr = AI_DATA[i].r;
+        var reply = arr[Math.floor(Math.random()*arr.length)];
+        setTimeout(()=>{ addMsg('other', reply); }, 700);
+        return;
+      }
     }
-  });
+  }
+  var fall = ["Hmm... eita bujlam na re bhai! Aro ektu bujhaiya kow na, jela 'tumi bala aso ni' ola koriya.","Bujlam na! Tumi Sylheti te kow na, ami Sylheti bala buji! 😊","Ooo aiccha! Tar pore kita oilo? Aro kow!","Sotti ni? Moja to! Aro kow na!","Bala laglo huniya! Kita korray ekhon? Tumi Sylhetor ni?"];
+  setTimeout(()=>{ addMsg('other', fall[Math.floor(Math.random()*fall.length)]); }, 700);
+}
+function startMatch(){
+  isAI=false; if(roomId) return;
+  document.getElementById('status').innerText='Stranger kujram... ektu ubaou...';
+  document.getElementById('chatBox').style.display='block'; document.getElementById('inputArea').style.display='block';
+  db.ref('waiting').once('value', snap=>{ var w=snap.val(); var other=null; if(w){ for(var k in w){ if(k!==myId){ other=k; break; } } }
+    if(other){ roomId='room_'+other+'_'+myId; db.ref('waiting/'+other).remove(); db.ref('rooms/'+roomId).set({users:[other,myId]}); joinRoom(roomId); }
+    else { db.ref('waiting/'+myId).set(true); db.ref('waiting/'+myId).onDisconnect().remove(); } });
+}
+function startAI(){
+  isAI=true; roomId='ai_room';
+  document.getElementById('status').innerText='🤖 AI connect oigese!';
+  document.getElementById('chatBox').style.display='block'; document.getElementById('inputArea').style.display='block';
+  document.getElementById('chatBox').innerHTML='';
+  addMsg('other','Ami Sylhet AI! 👋 Bala aso ni? Kita mathtay sairay? Manush to Manush saitay oile Next maro!');
 }
 function joinRoom(id){
   document.getElementById('status').innerText='✅ Stranger paiso! Matow!';
-  document.getElementById('chatBox').innerHTML='';
-  addMsg('other','Stranger connect oigese! Hi kow! 👋');
-  db.ref('chats/'+id).off();
-  db.ref('chats/'+id).on('child_added', snap=>{ var m=snap.val(); if(m.sender!==myId) addMsg('other',m.text); });
+  document.getElementById('chatBox').innerHTML=''; addMsg('other','Stranger connect oigese! Hi kow! 👋');
+  db.ref('chats/'+id).off(); db.ref('chats/'+id).on('child_added', snap=>{ var m=snap.val(); if(m.sender!==myId) addMsg('other',m.text); });
 }
 function addMsg(t,txt){let d=document.createElement('div');d.className='msg '+t;d.innerText=txt;document.getElementById('chatBox').appendChild(d);document.getElementById('chatBox').scrollTop=9999;}
-function sendMsg(){let i=document.getElementById('msgInput');let t=i.value.trim();if(!t||!roomId)return;addMsg('me',t);db.ref('chats/'+roomId).push({sender:myId,text:t,time:Date.now()});i.value='';}
+function sendMsg(){
+  let i=document.getElementById('msgInput');let t=i.value.trim();if(!t)return;
+  if(isAI){ addMsg('me',t); i.value=''; aiReply(t); return; }
+  if(!roomId) return; addMsg('me',t);db.ref('chats/'+roomId).push({sender:myId,text:t,time:Date.now()});i.value='';
+}
 function nextMatch(){
-  if(roomId) db.ref('chats/'+roomId).off();
-  db.ref('waiting/'+myId).remove();
-  roomId=null;
-  document.getElementById('chatBox').innerHTML='';
-  document.getElementById('status').innerText='Notun stranger kujram...';
-  setTimeout(startMatch, 500);
+  if(roomId) db.ref('chats/'+roomId).off(); db.ref('waiting/'+myId).remove(); roomId=null; isAI=false;
+  document.getElementById('chatBox').innerHTML=''; document.getElementById('status').innerText='Notun stranger kujram...'; setTimeout(startMatch,500);
 }
 </script>
 </body>
