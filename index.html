@@ -3,95 +3,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sylhet Together - Talk to one random stranger</title>
+<title>Sylhet Together - Sylhetor Bondhu</title>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial;scroll-behavior:smooth}
-body{background:#07120f;color:white}
-nav{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#07120f}
-nav b{font-size:18px;display:flex;align-items:center;gap:6px} nav b i{width:22px;height:22px;border-radius:50%;display:inline-block} nav b i:first-child{background:#00c48a} nav b i:last-child{background:#ff4d6d;margin-left:-12px}
+body{background:#0f0a1e;color:white}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#0f0a1e;position:sticky;top:0;z-index:50}
+nav b{font-size:19px} nav b span{color:#ff2e7e}
 nav a{color:white;text-decoration:none;margin:0 6px;font-size:13px}
-.heroCard{margin:12px;background:linear-gradient(180deg,#12302a,#0a1f1a);border-radius:28px;padding:28px 22px 22px;min-height:620px}
-.heroCard h1{font-size:46px;line-height:1.05}
-.heroCard p{color:#b8c8c2;margin:14px 0;font-size:17px;line-height:1.5}
-.onlineRow{margin:18px 0;font-size:18px} .onlineRow b{font-size:20px} .onlineRow span{color:#00ff88}
-.startWrap{display:flex;gap:10px;margin:18px 0}
-.startBtn{flex:1;background:#2ed9a3;color:#04211a;border:none;padding:17px;border-radius:30px;font-size:20px;font-weight:bold;cursor:pointer}
-.arrowBtn{width:58px;height:58px;background:#2ed9a3;border:none;border-radius:50%;font-size:26px;cursor:pointer}
-.signup{color:#b8c8c2;margin:8px 0} .signup a{color:#2ed9a3}
-.spon{background:rgba(255,255,255,0.06);border-radius:16px;padding:14px;display:flex;align-items:center;gap:10px;margin:18px 0}
-.spon .bd{background:#4a90e2;padding:12px;border-radius:12px;font-weight:900;font-size:20px}
-.spon button{background:#0d7a52;color:white;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;margin-left:auto}
-.checks{margin:16px 0;color:#e6f5ef;font-size:16px;line-height:1.8}
-.news{color:#8aa39a;font-size:14px} .news a{color:#2ed9a3}
-.building{text-align:center;font-size:70px;margin-top:10px}
-.section{padding:26px 20px;background:white;color:#222;margin:12px;border-radius:18px}
-.section h2{color:#ff2e7e;margin-bottom:10px} .section p,.section li{font-size:15px;line-height:1.6;margin-bottom:8px}
-/* CONDITION MODAL */
-#condModal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.8);z-index:200;align-items:center;justify-content:center;padding:20px}
-#condModal .box{background:#12302a;border-radius:24px;padding:26px;max-width:380px;width:100%;text-align:center}
-#condModal h2{font-size:26px;margin-bottom:14px} #condModal p{color:#d6e8e0;font-size:16px;line-height:1.7;text-align:left;margin-bottom:10px}
-.agreeBtn{background:#2ed9a3;color:#04211a;border:none;padding:15px;width:100%;border-radius:25px;font-size:19px;font-weight:bold;cursor:pointer;margin-top:10px}
+.hero{background:linear-gradient(180deg,rgba(0,0,0,0.2),#0f0a1e),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80');background-size:cover;background-position:center;padding:50px 20px 28px;min-height:600px}
+.hero h1{font-size:48px;line-height:1.1} .hero h1 i{color:#ff2e7e;font-style:normal}
+.hero p{margin:14px 0;color:#ddd;font-size:17px;line-height:1.5}
+.startBtn{background:#ff2e7e;color:white;border:none;padding:17px 30px;border-radius:30px;font-size:19px;font-weight:bold;cursor:pointer;width:100%;max-width:340px}
+.onlineRow{margin:14px 0;font-size:16px} .onlineRow span{color:#00ff88}
+.features{display:flex;gap:10px;margin:22px 0;background:rgba(255,255,255,0.1);border-radius:15px;padding:14px;text-align:center}
+.features div{flex:1;font-size:13px}
+.myCard{background:white;color:#222;margin:14px;border-radius:20px;padding:22px}
+.myCard h2{color:#ff2e7e;margin-bottom:10px} .myCard p,.myCard li{font-size:15px;line-height:1.6;margin-bottom:8px}
+.badge{display:inline-block;background:#ffe3ee;color:#ff2e7e;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;margin-bottom:10px}
+/* CONDITION */
+#condModal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);z-index:200;align-items:center;justify-content:center;padding:20px}
+#condModal .box{background:#1a1230;border:2px solid #ff2e7e;border-radius:24px;padding:26px;max-width:380px;width:100%;text-align:center}
+#condModal h2{font-size:26px;margin-bottom:14px} #condModal p{color:#ddd;font-size:16px;line-height:1.7;text-align:left;margin-bottom:10px}
+.agreeBtn{background:#ff2e7e;color:white;border:none;padding:15px;width:100%;border-radius:25px;font-size:19px;font-weight:bold;cursor:pointer;margin-top:10px}
 .cancelBtn{background:none;border:none;color:#aaa;font-size:16px;margin-top:10px;cursor:pointer}
-/* CHAT */
-#chatTop{display:none;position:fixed;top:10px;left:10px;right:10px;z-index:95;background:#12302a;border-radius:18px;padding:12px 14px;align-items:center;gap:10px}
-#chatTop .dots i{width:22px;height:22px;border-radius:50%;display:inline-block} #chatTop .dots i:first-child{background:#00c48a} #chatTop .dots i:last-child{background:#ff4d6d;margin-left:-8px}
-#chatBox{display:none;background:#07120f;background-image:radial-gradient(#1a2a2e 1px, transparent 1px);background-size:20px 20px;color:white;margin:0;padding:90px 12px 160px 12px;height:100vh;overflow-y:auto;position:fixed;top:0;left:0;right:0;bottom:0;z-index:90}
+/* CHAT - vitre TwoStrangers style kintu amrar color */
+#chatTop{display:none;position:fixed;top:10px;left:10px;right:10px;z-index:95;background:#1a1230;border-radius:18px;padding:12px 14px;align-items:center;gap:10px}
+#chatTop .dots i{width:22px;height:22px;border-radius:50%;display:inline-block} #chatTop .dots i:first-child{background:#ff2e7e} #chatTop .dots i:last-child{background:#00c48a;margin-left:-8px}
+#chatBox{display:none;background:#0b0a1a;background-image:radial-gradient(#2a2150 1px, transparent 1px);background-size:20px 20px;color:white;margin:0;padding:90px 12px 170px 12px;height:100vh;overflow-y:auto;position:fixed;top:0;left:0;right:0;bottom:0;z-index:90}
 .chatId{color:#8a9a9e;text-align:center;font-size:13px;margin:8px 0}
 .sysMsg{color:#8a9a9e;text-align:center;font-size:14px;margin:10px 20px}
 .msg{padding:10px 14px;border-radius:16px;margin:6px;max-width:80%;font-size:17px;line-height:1.4;clear:both}
-.me{background:#00a884;color:white;float:right;border-bottom-right-radius:4px}
-.other{background:#202c33;color:white;float:left;border-bottom-left-radius:4px}
-.seen{clear:both;text-align:right;color:#00a884;font-size:12px;padding-right:8px}
+.me{background:#ff2e7e;color:white;float:right;border-bottom-right-radius:4px}
+.other{background:#262040;color:white;float:left;border-bottom-left-radius:4px}
+.seen{clear:both;text-align:right;color:#ff2e7e;font-size:12px;padding-right:8px}
 .leftMsg{clear:both;text-align:center;color:#ff4d6d;font-size:17px;font-weight:bold;margin:20px 0}
-#rateCard{display:none;background:#12302a;border-radius:22px;padding:22px;margin:16px 10px;clear:both;text-align:center}
+#rateCard{display:none;background:#1a1230;border:1px solid #ff2e7e;border-radius:22px;padding:22px;margin:16px 10px;clear:both;text-align:center}
 #rateCard h3{font-size:21px;margin-bottom:14px}
 .rateRow{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
-.rateRow button{flex:1;background:#0a1f1a;border:1px solid #2a4a42;border-radius:14px;padding:14px 6px;color:white;font-size:16px;cursor:pointer}
+.rateRow button{flex:1;background:#0f0a1e;border:1px solid #3a2a60;border-radius:14px;padding:14px 6px;color:white;font-size:16px;cursor:pointer}
 .rateRow button span{font-size:30px;display:block}
 .rateBtns{display:flex;gap:10px;margin-bottom:12px}
 .rateBtns button{flex:1;padding:15px;border-radius:16px;border:none;font-size:18px;font-weight:bold;cursor:pointer}
-.homeBtn{background:#0a3a2e;color:#2ed9a3} .newBtn{background:#2ed9a3;color:#04211a}
-.saveBtn{width:100%;background:#0a3a2e;color:#2ed9a3;border:none;padding:15px;border-radius:16px;font-size:18px;font-weight:bold;cursor:pointer;margin-bottom:12px}
+.homeBtn{background:#2a2150;color:#ff8ab0} .newBtn{background:#ff2e7e;color:white}
+.saveBtn{width:100%;background:#2a2150;color:#ff8ab0;border:none;padding:15px;border-radius:16px;font-size:18px;font-weight:bold;cursor:pointer;margin-bottom:12px}
 .reportBtn{color:#ff4d6d;background:none;border:none;font-size:17px;cursor:pointer}
-/* SUGGEST */
 #suggest{display:none;position:fixed;bottom:72px;left:10px;right:10px;z-index:96;overflow-x:auto;white-space:nowrap;padding:6px 0}
-#suggest button{background:#202c33;color:white;border:1px solid #00a884;padding:11px 16px;border-radius:25px;font-size:15px;margin-right:8px;cursor:pointer}
-#inputArea{display:none;margin:0;padding:10px;background:#07120f;position:fixed;bottom:0;left:0;right:0;z-index:96;display:flex;gap:8px;align-items:center}
+#suggest button{background:#262040;color:white;border:1px solid #ff2e7e;padding:11px 16px;border-radius:25px;font-size:15px;margin-right:8px;cursor:pointer}
+#inputArea{display:none;margin:0;padding:10px;background:#0f0a1e;position:fixed;bottom:0;left:0;right:0;z-index:96;gap:8px;align-items:center}
 .nextBtn{background:#fff;color:#111;border:none;padding:14px 20px;border-radius:30px;font-size:16px;font-weight:bold}
-input{flex:1;padding:14px 18px;border-radius:30px;border:2px solid #00a884;background:#12302a;color:white;font-size:17px;outline:none}
-.sendBtn{width:52px;height:52px;background:#00a884;color:white;border:none;border-radius:50%;font-size:22px}
+input{flex:1;padding:14px 18px;border-radius:30px;border:2px solid #ff2e7e;background:#1a1230;color:white;font-size:17px;outline:none}
+.sendBtn{width:52px;height:52px;background:#ff2e7e;color:white;border:none;border-radius:50%;font-size:22px}
 .fbBtn{background:#1877F2;color:white;padding:13px 24px;border-radius:12px;text-decoration:none;font-weight:bold;display:inline-flex;align-items:center;gap:8px}
 .fbIcon{background:white;color:#1877F2;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900}
 </style>
 </head>
 <body>
-<nav><b><i></i><i></i> Sylhet Together</b><div><a href="#home">Home</a><a href="#about">About</a></div></nav>
-<div class="heroCard" id="home">
-<h1>Talk to one random<br>stranger.</h1>
-<p>Random text chat in Sylhet and worldwide.<br>Sign up is optional.</p>
-<p class="onlineRow"><span>●</span> <b id="online">0</b> people online now</p>
-<div class="startWrap"><button class="startBtn" onclick="showCond()">Start chatting</button><button class="arrowBtn" onclick="showCond()">→</button></div>
-<p class="signup">Want to keep your friends? <a href="#">Sign up free</a></p>
-<div class="spon"><div class="bd">.bd</div><div><small style="color:#8aa39a">Sponsored</small><br><b>.com.bd domain from<br>৳805 at Limda Host</b></div><button>Get it</button></div>
-<div class="checks">✅ Chats are deleted the moment you both leave<br>✅ Reported chats are kept for safety review<br>✅ You must be 18 or older</div>
-<p class="news">In the news: 【entity-Prothom Alo¦canonical_name=Prothom Alo】, Dhaka Tribune and <a href="#">more</a></p>
-<div class="building">🕌🌳☁️</div>
+<nav><b>💗 Sylhet <span>Together</span></b><div><a href="#home">Home</a><a href="#about">About</a></div></nav>
+<div class="hero" id="home">
+<span class="badge" style="background:#ff2e7e;color:white">💗 Sylhetor Nijor Website</span>
+<h1>Find Your<br><i>Sylhet</i> Friend</h1>
+<p>Mon kharap? Eklai lage? <br>Ochena ekjonor loge matiya mon halka koro. Nam / login lagto nay!</p>
+<button class="startBtn" onclick="showCond()">💬 Start Chatting →</button>
+<p class="onlineRow">● <b id="online">0</b> jon online ekhon • ⭐ 4.8/5</p>
+<div class="features"><div>⚡<br>Instant Match</div><div>🛡️<br>Safe & Private</div><div>👥<br>No Login</div></div>
 </div>
-
-<!-- CONDITION MODAL -->
 <div id="condModal"><div class="box">
-<h2>⚠️ Age ar Rules</h2>
-<p>✅ Chats are deleted the moment you both leave</p>
-<p>✅ Reported chats are kept for safety review</p>
-<p>✅ You must be <b>18 or older</b></p>
-<p>✅ Kharap kotha, kharap pic, birokto kora mana</p>
-<p>✅ Kew kharap korle loge loge Report / Next maro</p>
-<button class="agreeBtn" onclick="agreeCond()">I Agree - Start Chatting →</button><br>
+<h2>⚠️ Rules - Age Poro</h2>
+<p>✅ Chat sesh oile chat delete oijibo</p>
+<p>✅ Report korle amra check kormu</p>
+<p>✅ Tumar boyos <b>18+ oito lagbo</b></p>
+<p>✅ Kharap kotha / pic / birokto kora mana</p>
+<button class="agreeBtn" onclick="agreeCond()">I Agree - Chat Suru Koro →</button><br>
 <button class="cancelBtn" onclick="closeCond()">Cancel</button>
 </div></div>
-
 <div id="chatTop"><div class="dots"><i></i><i></i></div><div style="flex:1"><b id="chatTopTitle">Chatting with a stranger</b><br><small style="color:#00ff88">● <span id="online2">0</span> online</small></div><div style="font-size:22px">⋮</div></div>
 <div id="chatBox"></div>
 <div id="rateCard">
@@ -110,13 +96,15 @@ input{flex:1;padding:14px 18px;border-radius:30px;border:2px solid #00a884;backg
 <button onclick="sendSuggest('Fuchka khaiba ni? 😋')">😋 Fuchka khaiba?</button>
 </div>
 <div id="inputArea"><button class="nextBtn" onclick="nextMatch()">Next</button><input id="msgInput" placeholder="Type a message"><button class="sendBtn" onclick="sendMsg()">➤</button></div>
-<div class="section" id="about">
+<div class="myCard" id="about">
 <h2>💗 About - Sylhet Together</h2>
-<p><b>Sylhet Together</b> - Sylhetor manushor lagi banani ekta moja korar website. Ochena ekjonor loge mattho parbay, nam / login chara.</p>
-<p>Eita khali <b>FUN</b> or lagi.</p>
+<p><b>Sylhet Together</b> eita Sylhetor manushor lagi banani ekta moja korar website. Ochena ekjonor loge mattho parbay.</p>
+<p>✅ <b>Amrar niyom:</b> Chat sesh oile delete, Report korle check, 18+ oito lagbo.</p>
 <p><b>Banaise:</b> Sylhet, Bangladesh thaki</p>
 </div>
-<div style="text-align:center;padding:25px;background:#111"><a class="fbBtn" href="https://www.facebook.com/profile.php?id=61594823345338"><span class="fbIcon">f</span> Facebook</a><p style="font-size:12px;color:#aaa;margin-top:12px">© 2026 Sylhet Together. Khali moja korar lagi.</p></div>
+<div class="myCard"><h2>🚀 Features</h2><p>✅ 1-to-1 Chat, Suggest Msg, Next, Online Count, Save Chat, Report, Rating</p><p>🔜 Video Chat, Voice Chat, Gender Filter</p></div>
+<div class="myCard"><h2>❓ FAQ</h2><p><b>Q: Free ni?</b><br>A: Oy, ekdom free.</p><p><b>Q: Nam dekhbo ni?</b><br>A: Na, ochena thakbay.</p></div>
+<div style="text-align:center;padding:25px;background:#111"><a class="fbBtn" href="https://www.facebook.com/profile.php?id=61594823345338"><span class="fbIcon">f</span> 【entity-Facebook¦canonical_name=Facebook】</a><p style="font-size:12px;color:#aaa;margin-top:12px">© 2026 Sylhet Together. Khali moja korar lagi.</p></div>
 <script>
 var firebaseConfig = { apiKey: "AIzaSyAiHNLayxu0rFfejz0MDdgt9eFLQ2MnJ6k", authDomain: "sylhet-together.firebaseapp.com", databaseURL: "https://sylhet-together-default-rtdb.asia-southeast1.firebasedatabase.app", projectId: "sylhet-together", storageBucket: "sylhet-together.firebasestorage.app", messagingSenderId: "610003437105", appId: "1:610003437105:web:539d14d00a1656ac913710" };
 firebase.initializeApp(firebaseConfig);
@@ -157,10 +145,7 @@ function sendMsg(){
   let i=document.getElementById('msgInput'); let t=i.value.trim(); if(!t||!roomId) return;
   addMsg('me',t); db.ref('chats/'+roomId).push({sender:myId,text:t,time:Date.now()}); i.value='';
 }
-function sendSuggest(txt){
-  if(!roomId) return;
-  addMsg('me',txt); db.ref('chats/'+roomId).push({sender:myId,text:txt,time:Date.now()});
-}
+function sendSuggest(txt){ if(!roomId) return; addMsg('me',txt); db.ref('chats/'+roomId).push({sender:myId,text:txt,time:Date.now()}); }
 function showLeft(){
   document.getElementById('chatTopTitle').innerText='Stranger left';
   document.getElementById('suggest').style.display='none';
