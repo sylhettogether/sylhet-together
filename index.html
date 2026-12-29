@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -46,27 +47,26 @@ input{width:68%;padding:12px;border-radius:20px;border:1px solid #ccc}
 <div class="section" id="about">
 <h2>💗 About - Website or Information</h2>
 <p><b>Sylhet Together</b> eita Sylhetor manushor lagi banani ekta moja korar website.</p>
-<p>Ekhane tumi nam / login chara, ekdom ochena ekjonor loge mattho parbay. Mon kharap thakle kewr loge matiya mon halka korte parbay, notun bondhu banaite parbay.</p>
-<p>Eita khali <b>FUN</b> or lagi. Kharap kotha, kharap pic, ba kewre birokto kora ekdom mana.</p>
+<p>Ekhane tumi nam / login chara, ekdom ochena ekjonor loge mattho parbay.</p>
+<p>Eita khali <b>FUN</b> or lagi.</p>
 <p><b>Banaise:</b> Sylhet, Bangladesh thaki</p>
 </div>
 <div class="section" id="features">
 <h2>🚀 Features - Vobissote Kita Aibo</h2>
 <p>✅ <b>Ekhon ase:</b> Random 1-to-1 Chat, Next Button, Online Count</p>
 <p>🔜 <b>Vobissote aibo:</b></p>
-<li>🎥 Video Chat - mukh dekhi matani</li>
-<li>🎙️ Voice Chat - mukhe matani</li>
-<li>👧👦 Gender Filter - chele / meye alada match</li>
+<li>🎥 Video Chat</li>
+<li>🎙️ Voice Chat</li>
+<li>👧👦 Gender Filter</li>
 <li>🌍 Sylhet, Dhaka, Chittagong alada Room</li>
-<li>🚫 Report & Block - kharap manushre block</li>
-<li>⭐ Friend Request - bala lagle bondhu banani</li>
+<li>🚫 Report & Block</li>
+<li>⭐ Friend Request</li>
 </div>
 <div class="section" id="faq">
 <h2>❓ FAQ - Sobai jeita jikay</h2>
 <p><b>Q: Eita ki free ni?</b><br>A: Oy, ekdom free. Login o lagto nay.</p>
-<p><b>Q: Amar nam dekhbo ni kew?</b><br>A: Na, tumi ochena thakbay. Tumar nam, number kew dekhtho nay.</p>
+<p><b>Q: Amar nam dekhbo ni kew?</b><br>A: Na, tumi ochena thakbay.</p>
 <p><b>Q: Kharap manush aille kita kormu?</b><br>A: Loge loge Next maro, arekjon aibo.</p>
-<p><b>Q: Kita diya mattham?</b><br>A: Bangla, Sylheti, English - jeta mon koy.</p>
 <p><b>Q: Mobile o cholbo ni?</b><br>A: Oy, mobile o bala chole.</p>
 </div>
 <div style="text-align:center;padding:25px;background:#111">
@@ -89,29 +89,51 @@ var myId = 'u'+Math.random().toString(36).substr(2,6);
 var roomId = null;
 var myRef = db.ref('online/'+myId); myRef.set(true); myRef.onDisconnect().remove();
 db.ref('online').on('value', s=>{ document.getElementById('online').innerText = s.numChildren(); });
+db.ref('rooms').on('child_added', snap=>{
+  var r = snap.val();
+  if(r && r.users && r.users.includes(myId) && !roomId){
+    roomId = snap.key;
+    db.ref('waiting/'+myId).remove();
+    joinRoom(roomId);
+  }
+});
 function startMatch(){
+  if(roomId) return;
   document.getElementById('status').innerText='Stranger kujram... ektu ubaou...';
   document.getElementById('chatBox').style.display='block';
   document.getElementById('inputArea').style.display='block';
   db.ref('waiting').once('value', snap=>{
-    var w=snap.val();
-    if(w){ var o=Object.keys(w)[0];
-      if(o!==myId){ roomId='room_'+o+'_'+myId; db.ref('waiting/'+o).remove(); db.ref('rooms/'+roomId).set({users:[o,myId]}); joinRoom(roomId); } else waitForMatch();
-    } else waitForMatch();
+    var w = snap.val();
+    var other = null;
+    if(w){ for(var k in w){ if(k!==myId){ other=k; break; } } }
+    if(other){
+      roomId = 'room_'+other+'_'+myId;
+      db.ref('waiting/'+other).remove();
+      db.ref('rooms/'+roomId).set({users:[other,myId]});
+      joinRoom(roomId);
+    } else {
+      db.ref('waiting/'+myId).set(true);
+      db.ref('waiting/'+myId).onDisconnect().remove();
+    }
   });
-}
-function waitForMatch(){
-  db.ref('waiting/'+myId).set(true);
-  db.ref('rooms').on('child_added', snap=>{ var r=snap.val(); if(r&&r.users&&r.users.includes(myId)&&!roomId){ roomId=snap.key; db.ref('waiting/'+myId).remove(); joinRoom(roomId); }});
 }
 function joinRoom(id){
   document.getElementById('status').innerText='✅ Stranger paiso! Matow!';
-  document.getElementById('chatBox').innerHTML=''; addMsg('other','Stranger connect oigese! Hi kow! 👋');
+  document.getElementById('chatBox').innerHTML='';
+  addMsg('other','Stranger connect oigese! Hi kow! 👋');
+  db.ref('chats/'+id).off();
   db.ref('chats/'+id).on('child_added', snap=>{ var m=snap.val(); if(m.sender!==myId) addMsg('other',m.text); });
 }
 function addMsg(t,txt){let d=document.createElement('div');d.className='msg '+t;d.innerText=txt;document.getElementById('chatBox').appendChild(d);document.getElementById('chatBox').scrollTop=9999;}
 function sendMsg(){let i=document.getElementById('msgInput');let t=i.value.trim();if(!t||!roomId)return;addMsg('me',t);db.ref('chats/'+roomId).push({sender:myId,text:t,time:Date.now()});i.value='';}
-function nextMatch(){ if(roomId) db.ref('chats/'+roomId).off(); db.ref('waiting/'+myId).remove(); roomId=null; document.getElementById('chatBox').innerHTML=''; startMatch(); }
+function nextMatch(){
+  if(roomId) db.ref('chats/'+roomId).off();
+  db.ref('waiting/'+myId).remove();
+  roomId=null;
+  document.getElementById('chatBox').innerHTML='';
+  document.getElementById('status').innerText='Notun stranger kujram...';
+  setTimeout(startMatch, 500);
+}
 </script>
 </body>
 </html>
