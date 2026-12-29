@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta name="google-site-verification" content="9nAWEC8oIt1eAAQ5Aiw8_oqohbwFSPiRm4xD0irHW6c" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sylhet Together - Sylhetor Bondhu</title>
+<title>Sylhet Together - Sylhetor Bondhu | Free Random Chat</title>
+<meta name="description" content="Sylhet Together - Sylhetor manushor lagi free random chat. Login chara ochena bondhur loge matow!">
+<meta name="keywords" content="sylhet together, sylhet chat, sylhet friends, random chat bangladesh">
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <style>
@@ -22,13 +25,11 @@ nav a{color:white;text-decoration:none;margin:0 6px;font-size:13px}
 .myCard{background:white;color:#222;margin:14px;border-radius:20px;padding:22px}
 .myCard h2{color:#ff2e7e;margin-bottom:10px} .myCard p,.myCard li{font-size:15px;line-height:1.6;margin-bottom:8px}
 .badge{display:inline-block;background:#ffe3ee;color:#ff2e7e;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;margin-bottom:10px}
-/* CONDITION */
 #condModal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);z-index:200;align-items:center;justify-content:center;padding:20px}
 #condModal .box{background:#1a1230;border:2px solid #ff2e7e;border-radius:24px;padding:26px;max-width:380px;width:100%;text-align:center}
 #condModal h2{font-size:26px;margin-bottom:14px} #condModal p{color:#ddd;font-size:16px;line-height:1.7;text-align:left;margin-bottom:10px}
 .agreeBtn{background:#ff2e7e;color:white;border:none;padding:15px;width:100%;border-radius:25px;font-size:19px;font-weight:bold;cursor:pointer;margin-top:10px}
 .cancelBtn{background:none;border:none;color:#aaa;font-size:16px;margin-top:10px;cursor:pointer}
-/* CHAT - vitre TwoStrangers style kintu amrar color */
 #chatTop{display:none;position:fixed;top:10px;left:10px;right:10px;z-index:95;background:#1a1230;border-radius:18px;padding:12px 14px;align-items:center;gap:10px}
 #chatTop .dots i{width:22px;height:22px;border-radius:50%;display:inline-block} #chatTop .dots i:first-child{background:#ff2e7e} #chatTop .dots i:last-child{background:#00c48a;margin-left:-8px}
 #chatBox{display:none;background:#0b0a1a;background-image:radial-gradient(#2a2150 1px, transparent 1px);background-size:20px 20px;color:white;margin:0;padding:90px 12px 170px 12px;height:100vh;overflow-y:auto;position:fixed;top:0;left:0;right:0;bottom:0;z-index:90}
@@ -104,7 +105,7 @@ input{flex:1;padding:14px 18px;border-radius:30px;border:2px solid #ff2e7e;backg
 </div>
 <div class="myCard"><h2>🚀 Features</h2><p>✅ 1-to-1 Chat, Suggest Msg, Next, Online Count, Save Chat, Report, Rating</p><p>🔜 Video Chat, Voice Chat, Gender Filter</p></div>
 <div class="myCard"><h2>❓ FAQ</h2><p><b>Q: Free ni?</b><br>A: Oy, ekdom free.</p><p><b>Q: Nam dekhbo ni?</b><br>A: Na, ochena thakbay.</p></div>
-<div style="text-align:center;padding:25px;background:#111"><a class="fbBtn" href="https://www.facebook.com/profile.php?id=61594823345338"><span class="fbIcon">f</span> 【entity-Facebook¦canonical_name=Facebook】</a><p style="font-size:12px;color:#aaa;margin-top:12px">© 2026 Sylhet Together. Khali moja korar lagi.</p></div>
+<div style="text-align:center;padding:25px;background:#111"><a class="fbBtn" href="https://www.facebook.com/profile.php?id=61594823345338"><span class="fbIcon">f</span> Facebook</a><p style="font-size:12px;color:#aaa;margin-top:12px">© 2026 Sylhet Together. Khali moja korar lagi.</p></div>
 <script>
 var firebaseConfig = { apiKey: "AIzaSyAiHNLayxu0rFfejz0MDdgt9eFLQ2MnJ6k", authDomain: "sylhet-together.firebaseapp.com", databaseURL: "https://sylhet-together-default-rtdb.asia-southeast1.firebasedatabase.app", projectId: "sylhet-together", storageBucket: "sylhet-together.firebasestorage.app", messagingSenderId: "610003437105", appId: "1:610003437105:web:539d14d00a1656ac913710" };
 firebase.initializeApp(firebaseConfig);
